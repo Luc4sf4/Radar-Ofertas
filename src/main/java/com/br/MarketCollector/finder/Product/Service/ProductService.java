@@ -1,7 +1,6 @@
 package com.br.MarketCollector.finder.Product.Service;
 
 import java.util.List;
-import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -34,21 +33,21 @@ public class ProductService {
                 .toList();
     }
 
-    public ProductResponse findById(UUID id) {
+    public ProductResponse findById(Long id) {
         return convertToDTO(findEntityById(id));
     }
 
-    public ProductResponse update(UUID id, UpdateProductRequest request) {
+    public ProductResponse update(Long id, UpdateProductRequest request) {
         Product product = findEntityById(id);
         updateFields(product, request.name(), request.description(), request.category(), request.imageUrl());
         return convertToDTO(productRepository.save(product));
     }
 
-    public void delete(UUID id) {
+    public void delete(Long id) {
         productRepository.delete(findEntityById(id));
     }
 
-    private Product findEntityById(UUID id) {
+    private Product findEntityById(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }

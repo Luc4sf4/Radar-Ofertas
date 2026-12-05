@@ -11,9 +11,9 @@ import com.br.MarketCollector.finder.Listing.Entity.Listing;
 
 @Repository 
 public interface ListingRepository extends JpaRepository<Listing, UUID> {
-    boolean existsByMarketPlace_MarketIdAndExternalId(UUID marketId, String externalId);
+    boolean existsByMarketPlace_MarketIdAndExternalId(Long marketId, String externalId);
 
-    List<Listing> findByProduct_Id(UUID productId);
+    List<Listing> findByProduct_Id(Long productId);
 
-    List<Listing> findByMarketPlace_MarketId(UUID marketplaceId);
+    List<Listing> findByMarketPlace_MarketId(Long marketplaceId);
 }

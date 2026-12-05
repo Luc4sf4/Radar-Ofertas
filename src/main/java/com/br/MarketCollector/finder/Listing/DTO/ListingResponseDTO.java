@@ -7,8 +7,8 @@ public record ListingResponseDTO(
         UUID listingId,
         String externalId,
         Boolean active,
-        UUID productId,
-        UUID marketplaceId,
+        Long productId,
+        Long marketplaceId,
         LocalDateTime createdAt
 ) {
 }

@@ -10,11 +10,11 @@ import com.br.MarketCollector.finder.MarketPlace.Entity.MarketPlace;
 import com.br.MarketCollector.finder.MarketPlace.Repository.MarketPlaceRepository;
 import com.br.MarketCollector.finder.Product.Entity.Product;
 import com.br.MarketCollector.finder.Product.Repository.ProductRepository;
+import com.br.MarketCollector.finder.exceptions.DuplicateListingException;
 import com.br.MarketCollector.finder.exceptions.MarketplaceNotFoundException;
 import com.br.MarketCollector.finder.exceptions.ProductNotFoundException;
 
 import java.util.List;
-import java.util.UUID;
 
 @Service 
 public class ListingService {
@@ -39,18 +39,30 @@ public class ListingService {
                 .toList();
     }
 
-    public List<ListingResponseDTO> findByProduct(UUID productId) {
+    public List<ListingResponseDTO> findByProduct(Long productId) {
         return listingRepository.findByProduct_Id(productId)
                 .stream()
                 .map(this::convertToDto)
                 .toList();
     }
 
-    public List<ListingResponseDTO> findByMarketplace(UUID marketplaceId) {
+    public List<ListingResponseDTO> findByMarketplace(Long marketplaceId) {
         return listingRepository.findByMarketPlace_MarketId(marketplaceId)
                 .stream()
                 .map(this::convertToDto)
                 .toList();
+    }
+
+    public ListingResponseDTO create(ListingRequestDTO request) {
+        Listing listing = convertToEntity(request);
+        Long marketplaceId = listing.getMarketPlace().getMarketId();
+
+        if (listingRepository.existsByMarketPlace_MarketIdAndExternalId(
+                marketplaceId, listing.getExternalId())) {
+            throw new DuplicateListingException(marketplaceId, listing.getExternalId());
+        }
+
+        return convertToDto(listingRepository.save(listing));
     }
 
     public Listing convertToEntity(ListingRequestDTO request) {

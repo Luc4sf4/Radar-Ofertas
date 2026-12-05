@@ -1,7 +1,6 @@
 package com.br.MarketCollector.finder.MarketPlace.Entity;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -24,8 +23,8 @@ import lombok.Setter;
 public class MarketPlace {
 
     @Id 
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID marketId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long marketId;
 
     @Column(length = 100, nullable = false)
     private String name;
